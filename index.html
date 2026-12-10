@@ -4,17 +4,126 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Financial Improvement – A General Guide to Improving Your Finances</title>
-<link rel="stylesheet" href="style.css">
+<style>
+  :root { --navy: #14253d; --text: #2b2b2b; --card: rgba(255, 255, 255, 0.93); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Georgia, "Times New Roman", "Songti SC", serif;
+    color: var(--text);
+    min-height: 100vh;
+    background: linear-gradient(135deg, #8a6a4f 0%, #6e5139 40%, #9b7a5c 70%, #5f4632 100%) fixed;
+    background-color: #7a5c43;
+  }
+
+  /* ---------- 顶部 ---------- */
+  .logo {
+    position: fixed; top: 36px; left: 24px;
+    border: 1.5px solid #fff; color: #fff;
+    padding: 10px 14px 8px 16px;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px; line-height: 1.25; letter-spacing: .5px;
+    text-decoration: none; z-index: 10;
+  }
+  nav.top {
+    position: fixed; top: 18px; right: 22px; z-index: 10;
+    font-family: "Helvetica Neue", Arial, sans-serif; font-size: 12px;
+  }
+  nav.top a { color: #fff; text-decoration: none; margin-left: 18px; }
+  nav.top a:hover { text-decoration: underline; }
+  nav.top a[href="#"] { text-decoration: underline; }
+  body:has(#privacy:target) nav.top a[href="#"] { text-decoration: none; }
+  body:has(#privacy:target) nav.top a[href="#privacy"] { text-decoration: underline; }
+
+  /* ---------- 页面切换（纯 CSS）：默认显示首页，网址带 #privacy 时显示隐私政策 ---------- */
+  #privacy { display: none; }
+  #privacy:target { display: block; }
+  #privacy:target ~ #home { display: none; }
+
+  /* ---------- 中间卡片 ---------- */
+  main {
+    max-width: 540px; margin: 0 auto; min-height: 100vh;
+    background: var(--card);
+    padding: 8px 32px 40px;
+    text-align: center;
+  }
+  h1 {
+    color: var(--navy);
+    font-size: 21px; font-weight: 700;
+    letter-spacing: 4px; line-height: 1.45;
+    margin-bottom: 14px;
+  }
+  p { font-size: 14px; line-height: 1.5; margin-bottom: 18px; }
+  h2 { font-size: 15px; font-weight: 700; margin: 6px 0 18px; }
+  .tagline {
+    font-size: 11.5px; font-weight: 700; text-decoration: underline;
+    color: var(--navy); margin: 6px auto 22px; max-width: 320px; line-height: 1.45;
+  }
+
+  /* ---------- 课程链接 ---------- */
+  .courses { margin: 8px 0 6px; display: grid; gap: 12px; }
+  .course {
+    display: block; text-align: left; text-decoration: none; color: inherit;
+    border: 1px solid #c9ced6; background: #fff;
+    padding: 13px 16px 12px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .course:hover, .course:focus-visible {
+    border-color: var(--navy); box-shadow: 0 2px 8px rgba(20, 37, 61, .15); outline: none;
+  }
+  .course .name { color: var(--navy); font-size: 15px; font-weight: 700; line-height: 1.35; }
+  .course .by { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 11.5px; color: #666; margin-top: 3px; }
+  .course .go { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 11px; color: var(--navy); margin-top: 8px; text-decoration: underline; }
+
+  /* ---------- 页脚 ---------- */
+  .foot { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 11px; margin-top: 30px; color: #666; text-align: center; }
+  .foot a { color: var(--navy); }
+
+  /* ---------- 隐私政策页 ---------- */
+  main.policy { text-align: left; padding-top: 96px; }
+  main.policy h1 { text-align: center; letter-spacing: 3px; margin-bottom: 22px; font-size: 19px; }
+  main.policy h2 { color: var(--navy); font-size: 13px; letter-spacing: 2.5px; margin: 26px 0 10px; }
+  main.policy a { color: var(--navy); }
+
+  @media (max-width: 760px) {
+    .logo, nav.top { position: static; display: inline-block; margin: 14px; }
+    main, main.policy { min-height: auto; padding-top: 8px; }
+    h1 { font-size: 18px; letter-spacing: 2.5px; }
+  }
+</style>
 </head>
 <body>
 
-<a class="logo" href="index.html">Financial<br>Improvement</a>
+<a class="logo" href="#">Financial<br>Improvement</a>
 <nav class="top">
-  <a href="index.html" aria-current="page">Home</a>
-  <a href="privacy.html">Privacy Policy</a>
+  <a href="#">Home</a>
+  <a href="#privacy">Privacy Policy</a>
 </nav>
 
-<main>
+<!-- ==================== 隐私政策页 ==================== -->
+<main class="policy" id="privacy">
+  <h1>Privacy Policy</h1>
+
+  <h2>ABOUT US</h2>
+  <p>We are a team of academic researchers investigating how best to promote self-improvement.</p>
+  <p>The project has been approved by the PolyU Institutional Review Board (PolyU IRB) (or its Delegate)
+  (Reference Number: HSEARS20260518011).</p>
+
+  <h2>PRIVACY POLICY</h2>
+  <p>Data will be downloaded from Meta Ads Manager to the encrypted, password-protected desktop computer
+  of the principal investigator (PI). All data will be anonymous and in aggregate format, so the data
+  security risk is extremely low. We will not collect personal identifiers or any information that may
+  be used to identify you, so the data we collect will remain anonymous.</p>
+  <p>The study does not collect personal information and there is minimal risk. The data are kept
+  confidential and would not be shared with or sold to third parties.</p>
+  <p>If you want to know more information about the study, please contact the principal investigator,
+  Dr. Rui Huang (Email: <a href="mailto:ariel.huang@polyu.edu.hk">ariel.huang@polyu.edu.hk</a>).</p>
+
+  <div class="foot"><a href="#">&larr; Back to Home</a></div>
+</main>
+
+<!-- ==================== 首页 ==================== -->
+<main id="home">
   <h1>This course is a general guide to improving your finances....</h1>
 
   <p>Do you have financial difficulties? Do you have financial goals that you have not met?
@@ -60,7 +169,7 @@
     </a>
   </div>
 
-  <div class="foot"><a href="privacy.html">Privacy Policy</a></div>
+  <div class="foot"><a href="#privacy">Privacy Policy</a></div>
 </main>
 
 </body>
